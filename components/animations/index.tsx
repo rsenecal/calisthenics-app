@@ -32,12 +32,33 @@ export type AnimKey =
   | 'leg_raise' | 'bicycle' | 'pincha' | 'wheel_pose' | 'mountain_climber'
   | 'jumping_jack' | 'calf_raise' | 'pike_pushup' | 'burpee';
 
-// Drop a Lottie JSON into /public/lottie/ and add the filename here.
-// Any key with a lottie file will use the Lottie player; others fall back to SVG.
+// Lottie files stored in /public/lottie/ — takes priority over SVG fallbacks.
 const LOTTIE_FILES: Partial<Record<AnimKey, string>> = {
-  // Example — add entries as you download Lottie files:
-  // pushup: 'pushup.json',
-  // squat: 'squat.json',
+  pushup:           'pushup.json',
+  squat:            'squat.json',
+  jump_squat:       'jump_squat.json',
+  lunge:            'lunge.json',
+  plank:            'plank.json',
+  side_plank:       'side_plank.json',
+  dolphin:          'dolphin.json',
+  horse_stance:     'horse_stance.json',
+  frog_jump:        'frog_jump.json',
+  front_kick:       'front_kick.json',
+  crane_stance:     'crane_stance.json',
+  dragon_stance:    'dragon_stance.json',
+  iron_bridge:      'iron_bridge.json',
+  boat_pose:        'boat_pose.json',
+  crow_pose:        'crow_pose.json',
+  warrior_iii:      'warrior_iii.json',
+  leg_raise:        'leg_raise.json',
+  bicycle:          'bicycle.json',
+  pincha:           'pincha.json',
+  wheel_pose:       'wheel_pose.json',
+  mountain_climber: 'mountain_climber.json',
+  jumping_jack:     'jumping_jack.json',
+  calf_raise:       'calf_raise.json',
+  pike_pushup:      'pike_pushup.json',
+  burpee:           'burpee.json',
 };
 
 const ANIM_MAP: Record<AnimKey, React.ComponentType<{ size?: number }>> = {
