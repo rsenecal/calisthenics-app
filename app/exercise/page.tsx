@@ -21,7 +21,7 @@ function RestOverlay({ onDone }: { onDone: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0D1B3E]/95 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1A2563]/95 backdrop-blur-sm"
     >
       <motion.div
         initial={{ scale: 0.8, opacity: 0 }}
@@ -29,12 +29,12 @@ function RestOverlay({ onDone }: { onDone: () => void }) {
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
         className="flex flex-col items-center gap-4"
       >
-        <p className="text-6xl font-black text-white font-display">REST</p>
-        <p className="text-8xl font-black text-[#3B5BDB] font-display leading-none">{count}</p>
-        <p className="text-sm text-white/50 font-sans">seconds</p>
+        <p className="text-6xl font-black text-white uppercase tracking-wide">REST</p>
+        <p className="text-9xl font-black text-[#F5B731] leading-none">{count}</p>
+        <p className="text-sm text-white/50">seconds</p>
         <button
           onClick={onDone}
-          className="mt-4 px-8 py-3 rounded-full text-white/60 text-sm font-sans tracking-wide"
+          className="mt-4 px-8 py-3 rounded-full border border-white/30 text-white/70 text-sm"
         >
           Skip →
         </button>
@@ -69,37 +69,35 @@ function HoldTimer({ target, onComplete }: { target: number; onComplete: () => v
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <p className="text-xs uppercase tracking-widest text-[#8A90A2] font-sans">Hold Timer</p>
+      <p className="text-xs uppercase tracking-widest text-[#8891B8]">Hold Timer</p>
 
       {/* Arc ring */}
       <div className="relative w-48 h-48 flex items-center justify-center">
         <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="44" fill="none" stroke="#E5E0D8" strokeWidth="6" />
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#ECEEF8" strokeWidth="6" />
           <circle
             cx="50" cy="50" r="44" fill="none"
-            stroke="#3B5BDB" strokeWidth="6" strokeLinecap="round"
+            stroke="#F5B731" strokeWidth="6" strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={circumference * (1 - pct / 100)}
             style={{ transition: 'stroke-dashoffset 0.9s linear' }}
           />
         </svg>
-        <span className="text-7xl font-black text-[#0D1B3E] font-display relative z-10">{remaining}</span>
+        <span className="text-7xl font-black text-[#1A2563] relative z-10">{remaining}</span>
       </div>
 
-      {/* Start/Pause */}
       <button
         onClick={() => setRunning((r) => !r)}
-        className="w-full bg-[#0D1B3E] text-white rounded-2xl py-3 font-bold text-sm tracking-wide"
+        className="w-full bg-[#1A2563] text-white rounded-full py-3 font-bold text-sm uppercase tracking-wide"
       >
         {!running && remaining === target ? 'Start' : running ? 'Pause' : 'Resume'}
       </button>
 
-      {/* Complete */}
       <button
         onClick={onComplete}
         disabled={!canComplete}
-        className={`w-full rounded-2xl py-4 font-bold text-base tracking-wide transition-opacity ${
-          canComplete ? 'bg-[#0D1B3E] text-white opacity-100' : 'bg-[#0D1B3E] text-white opacity-40 cursor-not-allowed'
+        className={`w-full rounded-full py-4 font-black text-base uppercase tracking-wide transition-opacity ${
+          canComplete ? 'bg-[#F5B731] text-[#1A2563] opacity-100' : 'bg-[#F5B731] text-[#1A2563] opacity-30 cursor-not-allowed'
         }`}
       >
         Complete Set →
@@ -117,50 +115,59 @@ function RepCounter({ target, onComplete }: { target: number; onComplete: () => 
   const increment = () => setCount((c) => Math.min(c + 1, target + 10));
   const decrement = () => setCount((c) => Math.max(c - 1, 0));
 
+  const pct = Math.min((count / target) * 100, 100);
+
   return (
     <div className="flex flex-col items-center gap-4">
-      <p className="text-xs uppercase tracking-widest text-[#8A90A2] font-sans">REPS</p>
+      <p className="text-xs uppercase tracking-widest text-[#8891B8]">REPS</p>
 
-      {/* Counter row */}
+      {/* Big number */}
       <div className="flex items-center gap-6">
         <button
           onClick={decrement}
-          className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-2xl font-bold text-[#0D1B3E] shadow-sm active:scale-95 transition-transform"
+          className="w-14 h-14 rounded-full bg-white border border-[#DDE2F5] flex items-center justify-center text-2xl font-black text-[#1A2563] shadow-sm active:scale-95 transition-transform"
         >
           −
         </button>
 
         <button onClick={increment} className="flex items-baseline gap-1 active:scale-95 transition-transform">
-          <span className="text-7xl font-black text-[#0D1B3E] font-display">{count}</span>
-          <span className="text-xl text-[#8A90A2] font-sans">/{target}</span>
+          <span className="text-7xl font-black text-[#1A2563]">{count}</span>
+          <span className="text-xl text-[#8891B8]">/{target}</span>
         </button>
 
         <button
           onClick={increment}
-          className="w-14 h-14 rounded-full bg-[#0D1B3E] text-white flex items-center justify-center text-2xl font-bold active:scale-95 transition-transform"
+          className="w-14 h-14 rounded-full bg-[#1A2563] text-white flex items-center justify-center text-2xl font-black active:scale-95 transition-transform"
         >
           +
         </button>
       </div>
 
+      {/* Progress bar */}
+      <div className="w-full h-2.5 bg-[#ECEEF8] rounded-full overflow-hidden">
+        <div
+          className="h-full bg-[#F5B731] rounded-full transition-all duration-200"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+
       {/* Pips */}
-      <div className="flex gap-1 flex-wrap justify-center px-4 mt-1">
+      <div className="flex gap-1.5 flex-wrap justify-center px-2">
         {Array.from({ length: pipCount }, (_, i) => (
           <div
             key={i}
             className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 ${
-              i < count ? 'bg-[#0D1B3E]' : 'bg-[#E5E0D8]'
+              i < count ? 'bg-[#F5B731]' : 'bg-[#DDE2F5]'
             }`}
           />
         ))}
       </div>
 
-      {/* Complete */}
       <button
         onClick={onComplete}
         disabled={!canComplete}
-        className={`w-full rounded-2xl py-4 font-bold text-base tracking-wide transition-opacity ${
-          canComplete ? 'bg-[#0D1B3E] text-white opacity-100' : 'bg-[#0D1B3E] text-white opacity-40 cursor-not-allowed'
+        className={`w-full rounded-full py-4 font-black text-base uppercase tracking-wide transition-opacity ${
+          canComplete ? 'bg-[#F5B731] text-[#1A2563] opacity-100' : 'bg-[#F5B731] text-[#1A2563] opacity-30 cursor-not-allowed'
         }`}
       >
         Complete Set →
@@ -198,93 +205,94 @@ function ExerciseContent() {
 
   if (!exercise) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#0D1B3E]">
-        <p className="text-[#8A90A2]">Exercise not found.</p>
+      <div className="flex items-center justify-center min-h-screen bg-[#ECEEF8]">
+        <p className="text-[#8891B8]">Exercise not found.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E6]">
-      {/* ── Dark top section (~55% height) ─────────────────────── */}
-      <div className="bg-[#0D1B3E] relative flex flex-col" style={{ minHeight: '55vh' }}>
-        {/* Back button */}
+    <div className="min-h-screen flex flex-col bg-[#ECEEF8]">
+      {/* ── Top bar ─────────────────────────────────────────────── */}
+      <div className="px-6 pt-14 pb-4 flex items-center justify-between">
         <button
           onClick={() => router.back()}
-          className="absolute top-14 left-5 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white text-lg z-10"
+          className="w-10 h-10 rounded-full bg-white border border-[#DDE2F5] flex items-center justify-center text-[#1A2563] shadow-sm"
           aria-label="Back"
         >
           ←
         </button>
 
-        {/* Exercise counter top-center */}
-        <p className="absolute top-14 left-1/2 -translate-x-1/2 text-xs text-white/60 uppercase tracking-widest font-sans whitespace-nowrap">
-          EXERCISE {idx + 1} OF {total}
+        <p className="text-xs text-[#8891B8] uppercase tracking-widest font-bold">
+          {idx + 1} / {total}
         </p>
 
-        {/* Progress dots top-right */}
-        <div className="absolute top-14 right-5 flex items-center gap-1.5">
+        {/* Progress dots */}
+        <div className="flex items-center gap-1.5">
           {workout.exercises.map((_, i) => (
             <div
               key={i}
               className={`rounded-full transition-all duration-300 ${
-                i === idx
-                  ? 'w-6 h-2 bg-white'
-                  : i < idx
-                  ? 'w-2 h-2 bg-white'
-                  : 'w-2 h-2 bg-white/30'
+                i === idx ? 'w-5 h-2 bg-[#1A2563]' : i < idx ? 'w-2 h-2 bg-[#F5B731]' : 'w-2 h-2 bg-[#DDE2F5]'
               }`}
             />
           ))}
         </div>
-
-        {/* Large animation centered */}
-        <div className="flex-1 flex items-center justify-center pt-24 pb-8">
-          <motion.div
-            key={exercise.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35 }}
-            className="bg-[#F5F0E6] rounded-3xl p-6 shadow-lg"
-          >
-            <ExerciseAnim animKey={exercise.animationKey} size={240} />
-          </motion.div>
-        </div>
-
-        {/* Exercise name overlaid at bottom of dark section */}
-        <div className="px-6 pb-6">
-          <motion.h2
-            key={`title-${exercise.id}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.3 }}
-            className="text-3xl font-black text-white font-display uppercase leading-tight"
-          >
-            {exercise.name}
-          </motion.h2>
-        </div>
       </div>
 
-      {/* ── Light bottom card ────────────────────────────────────── */}
-      <div className="bg-[#F5F0E6] rounded-t-3xl -mt-4 flex-1 px-6 pt-6 pb-10">
+      {/* ── Animation card ──────────────────────────────────────── */}
+      <div className="px-6 mb-4">
+        <motion.div
+          key={exercise.id}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35 }}
+          className="bg-white rounded-3xl overflow-hidden shadow-sm border border-[#DDE2F5]"
+        >
+          {/* Lavender animation area */}
+          <div className="bg-[#E8EAF7] flex items-center justify-center py-8">
+            <ExerciseAnim animKey={exercise.animationKey} size={220} />
+          </div>
+
+          {/* Exercise name + badge */}
+          <div className="px-5 py-4 flex items-center justify-between">
+            <div>
+              <p className="font-black text-[#1A2563] text-lg leading-tight">{exercise.name}</p>
+              <p className="text-xs text-[#8891B8] mt-0.5">⏱ ~15 min · Day {day}</p>
+            </div>
+            <span className="bg-[#F5B731] text-[#1A2563] text-sm font-black px-4 py-1.5 rounded-full">
+              {exercise.reps} {exercise.unit}
+            </span>
+          </div>
+
+          {/* Yellow progress bar */}
+          <div className="px-5 pb-4">
+            <div className="flex items-center justify-between mb-1">
+              <p className="text-[10px] uppercase tracking-widest text-[#8891B8] font-bold">Progress</p>
+            </div>
+            <div className="w-full h-2 bg-[#ECEEF8] rounded-full overflow-hidden">
+              <div className="h-full bg-[#F5B731] rounded-full" style={{ width: `${(idx / total) * 100}%` }} />
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* ── Bottom card ─────────────────────────────────────────── */}
+      <div className="flex-1 px-6 pb-10">
         <motion.div
           key={`detail-${exercise.id}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.3 }}
+          transition={{ delay: 0.1, duration: 0.3 }}
+          className="bg-white rounded-3xl p-5 border border-[#DDE2F5] shadow-sm"
         >
-          {/* Description */}
-          <p className="text-sm text-[#8A90A2] leading-relaxed mb-4 font-sans">
-            {exercise.description}
-          </p>
+          <p className="text-sm text-[#8891B8] leading-relaxed mb-4">{exercise.description}</p>
 
-          {/* Tip box */}
-          <div className="bg-white rounded-2xl p-4 mb-6">
-            <p className="text-xs font-bold text-[#E63946] mb-1 font-sans">TIP</p>
-            <p className="text-sm text-[#0D1B3E] font-sans">{exercise.tip}</p>
+          <div className="bg-[#ECEEF8] rounded-2xl p-4 mb-5">
+            <p className="text-xs font-bold text-[#F5B731] uppercase tracking-wide mb-1">Tip</p>
+            <p className="text-sm text-[#1A2563]">{exercise.tip}</p>
           </div>
 
-          {/* Rep counter or Hold timer */}
           {exercise.type === 'hold' ? (
             <HoldTimer target={exercise.reps} onComplete={handleComplete} />
           ) : (
@@ -305,8 +313,8 @@ export default function ExercisePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0D1B3E] flex items-center justify-center">
-          <p className="text-[#8A90A2] font-sans text-sm">Loading…</p>
+        <div className="min-h-screen bg-[#ECEEF8] flex items-center justify-center">
+          <p className="text-[#8891B8] text-sm">Loading…</p>
         </div>
       }
     >

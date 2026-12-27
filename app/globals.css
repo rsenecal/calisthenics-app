@@ -3,11 +3,10 @@
 @tailwind utilities;
 
 html, body {
-  background: #F5F0E6;
+  background: #ECEEF8;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; }
-
-.font-display { font-family: Georgia, 'Times New Roman', serif; }

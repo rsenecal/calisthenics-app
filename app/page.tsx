@@ -7,7 +7,6 @@ import { loadProgress, getCurrentWorkoutNumber } from '@/lib/progress';
 import type { ProgressData } from '@/lib/progress';
 import { getWorkoutForDay } from '@/lib/workouts';
 import ExerciseAnim from '@/components/animations';
-import ProgressBar from '@/components/ui/ProgressBar';
 
 export default function HomePage() {
   const router = useRouter();
@@ -39,109 +38,127 @@ export default function HomePage() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-      className="pb-10 bg-[#F5F0E6] min-h-screen"
+      transition={{ duration: 0.35 }}
+      className="min-h-screen bg-[#ECEEF8] pb-10"
     >
-      {/* ── Hero Header ──────────────────────────────────────────── */}
-      <div className="bg-[#0D1B3E] pt-14 pb-6 px-6 relative">
-        {/* Cycle badge */}
-        <div className="absolute top-14 right-6">
-          <span className="bg-[#1A2F5A] text-white text-xs px-3 py-1 rounded-full font-sans tracking-wide">
-            CYCLE {cycleNum}
-          </span>
+      {/* ── Top Bar ─────────────────────────────────────────────── */}
+      <div className="flex items-center justify-between px-6 pt-14 pb-4">
+        <div className="flex flex-col gap-0.5">
+          <p className="text-2xl font-black text-[#1A2563] leading-tight">HI, ATHLETE!</p>
+          <p className="text-sm font-bold text-[#F5B731] uppercase tracking-wide">Choose Your Workout</p>
         </div>
-
-        <h1 className="text-4xl font-black tracking-tight text-white font-display uppercase leading-none">
-          CALISTHENICS
-        </h1>
-        <h1 className="text-4xl font-black tracking-tight text-white font-display uppercase leading-none mb-3">
-          DAILY
-        </h1>
-        <div className="w-full h-px bg-[#1A2F5A] mb-3" />
-        <p className="text-xs tracking-widest text-[#8A90A2] uppercase font-sans">
-          15 MIN · NO EQUIPMENT
-        </p>
+        <div className="w-11 h-11 rounded-full bg-white border-2 border-[#DDE2F5] flex items-center justify-center shadow-sm">
+          <span className="text-xl">🏃</span>
+        </div>
       </div>
 
       {/* ── Stats Row ────────────────────────────────────────────── */}
-      <div className="mx-6 mt-5 flex gap-3">
-        {/* Progress */}
-        <div className="bg-white rounded-2xl p-4 flex-1 shadow-sm">
-          <p className="text-[10px] uppercase tracking-widest text-[#8A90A2] font-sans mb-1">Progress</p>
-          <p className="text-2xl font-black text-[#0D1B3E] font-display leading-none mb-2">
-            {totalCompleted}<span className="text-sm font-bold text-[#8A90A2]">/28</span>
+      <div className="px-6 flex gap-3 mb-5">
+        <div className="flex-1 bg-white rounded-2xl p-4 shadow-sm border border-[#DDE2F5]">
+          <p className="text-[10px] uppercase tracking-widest text-[#8891B8] mb-1">Days Done</p>
+          <p className="text-2xl font-black text-[#1A2563] leading-none">
+            {totalCompleted}<span className="text-sm font-semibold text-[#8891B8]">/28</span>
           </p>
-          <ProgressBar value={totalCompleted} max={28} />
+          <div className="mt-2 w-full h-2 bg-[#ECEEF8] rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#F5B731] rounded-full transition-all duration-700"
+              style={{ width: `${Math.min((totalCompleted / 28) * 100, 100)}%` }}
+            />
+          </div>
         </div>
-
-        {/* Streak */}
-        <div className="bg-white rounded-2xl p-4 flex-1 shadow-sm">
-          <p className="text-[10px] uppercase tracking-widest text-[#8A90A2] font-sans mb-1">Streak</p>
-          <p className="text-2xl font-black text-[#0D1B3E] font-display leading-none mb-1">
-            {streakDays}
-          </p>
-          <p className="text-[10px] text-[#8A90A2] font-sans">in a row</p>
+        <div className="flex-1 bg-white rounded-2xl p-4 shadow-sm border border-[#DDE2F5]">
+          <p className="text-[10px] uppercase tracking-widest text-[#8891B8] mb-1">Streak</p>
+          <p className="text-2xl font-black text-[#1A2563] leading-none">{streakDays}</p>
+          <p className="text-xs text-[#8891B8] mt-1">days in a row</p>
         </div>
-
-        {/* Cycle */}
-        <div className="bg-white rounded-2xl p-4 flex-1 shadow-sm">
-          <p className="text-[10px] uppercase tracking-widest text-[#8A90A2] font-sans mb-1">Cycle</p>
-          <p className="text-2xl font-black text-[#0D1B3E] font-display leading-none mb-1">
-            #{cycleNum}
-          </p>
+        <div className="flex-1 bg-white rounded-2xl p-4 shadow-sm border border-[#DDE2F5]">
+          <p className="text-[10px] uppercase tracking-widest text-[#8891B8] mb-1">Cycle</p>
+          <p className="text-2xl font-black text-[#1A2563] leading-none">#{cycleNum}</p>
           {cycleNum > 1 ? (
-            <p className="text-[10px] text-[#3B5BDB] font-sans font-bold">+{(cycleNum - 1) * 20}% reps</p>
+            <p className="text-[10px] text-[#F5B731] font-bold mt-1">+{(cycleNum - 1) * 20}% reps</p>
           ) : (
-            <p className="text-[10px] text-[#8A90A2] font-sans">base level</p>
+            <p className="text-xs text-[#8891B8] mt-1">base level</p>
           )}
         </div>
       </div>
 
-      {/* ── Today's Workout Card ─────────────────────────────────── */}
-      <div className="mx-6 mt-4 bg-[#0D1B3E] rounded-3xl overflow-hidden">
-        {/* Top section */}
-        <div className="p-5 pb-0">
-          <p className="text-xs text-[#8A90A2] uppercase tracking-widest font-sans mb-1">
-            TODAY · DAY {workoutNumber}
-          </p>
-          <p className="text-2xl font-black text-white font-display uppercase">
-            {workout.theme}
-          </p>
-        </div>
+      {/* ── Today's Label ───────────────────────────────────────── */}
+      <div className="px-6 mb-3 flex items-center justify-between">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#8891B8]">
+          Today · Day {workoutNumber}
+        </p>
+        <span className="bg-[#1A2563] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+          {workout.theme}
+        </span>
+      </div>
 
-        {/* Exercise list */}
-        <div className="mt-3">
-          {workout.exercises.map((ex) => (
-            <div
-              key={ex.id}
-              className="px-5 py-3 border-t border-[#1A2F5A] flex items-center gap-3"
-            >
-              <div className="flex-shrink-0">
-                <ExerciseAnim animKey={ex.animationKey} size={52} />
-              </div>
-              <p className="flex-1 text-white text-sm font-semibold leading-tight">{ex.name}</p>
-              <span className="bg-[#1A2F5A] text-white text-sm font-bold rounded-lg px-3 py-1 flex-shrink-0">
-                {ex.reps} {ex.unit}
-              </span>
+      {/* ── Exercise Cards ───────────────────────────────────────── */}
+      <div className="px-6 flex flex-col gap-3">
+        {workout.exercises.map((ex, i) => (
+          <motion.div
+            key={ex.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.08, duration: 0.3 }}
+            className="bg-white rounded-3xl p-4 shadow-sm border border-[#DDE2F5] flex items-center gap-4"
+          >
+            {/* Animation in lavender circle */}
+            <div className="w-20 h-20 rounded-2xl bg-[#E8EAF7] flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <ExerciseAnim animKey={ex.animationKey} size={72} />
             </div>
-          ))}
-        </div>
 
-        {/* Start button */}
+            {/* Info */}
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between mb-1">
+                <p className="font-black text-[#1A2563] text-base leading-tight truncate">{ex.name}</p>
+                <span className="text-xs text-[#8891B8] flex-shrink-0 ml-2">
+                  ⏱ 15min
+                </span>
+              </div>
+              <p className="text-xs text-[#8891B8] mb-2 truncate">{ex.description.split('.')[0]}</p>
+              {/* Yellow progress bar + rep badge */}
+              <div className="flex items-center gap-2">
+                <div className="flex-1 h-1.5 bg-[#ECEEF8] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#F5B731] rounded-full" style={{ width: '0%' }} />
+                </div>
+                <span className="text-xs font-bold text-[#1A2563] flex-shrink-0">
+                  {ex.reps} {ex.unit}
+                </span>
+              </div>
+            </div>
+
+            {/* Play button */}
+            <div className="w-9 h-9 rounded-full border-2 border-[#1A2563] flex items-center justify-center flex-shrink-0">
+              <span className="text-sm text-[#1A2563] ml-0.5">▶</span>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* ── Start Button ─────────────────────────────────────────── */}
+      <div className="px-6 mt-5">
         <button
           onClick={() => router.push(`/workout/${workoutNumber}`)}
-          className="w-full bg-[#3B5BDB] py-4 text-white font-bold text-base tracking-wide mt-0"
+          className="w-full bg-[#F5B731] text-[#1A2563] font-black text-base rounded-full py-4 shadow-sm active:scale-98 transition-transform uppercase tracking-wide"
         >
           Start Workout →
         </button>
       </div>
 
-      {/* ── 28-Day Program Grid ──────────────────────────────────── */}
-      <div className="mx-6 mt-6 mb-28">
-        <p className="text-xs uppercase tracking-widest text-[#8A90A2] mb-3 font-sans">
-          28-DAY PROGRAM
-        </p>
-        <div className="grid grid-cols-7 gap-2">
+      {/* ── 28-Day Progress Grid ─────────────────────────────────── */}
+      <div className="mx-6 mt-7 bg-white rounded-3xl p-5 shadow-sm border border-[#DDE2F5]">
+        <p className="text-sm font-black text-[#1A2563] mb-1 uppercase tracking-wide">Your Progress</p>
+        <p className="text-xs text-[#8891B8] mb-4">28-Day Challenge</p>
+
+        {/* Day-of-week headers */}
+        <div className="grid grid-cols-7 gap-1.5 mb-1.5">
+          {['S','M','T','W','T','F','S'].map((d, i) => (
+            <p key={i} className="text-center text-[10px] font-bold text-[#8891B8]">{d}</p>
+          ))}
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-7 gap-1.5">
           {Array.from({ length: 28 }, (_, i) => {
             const dayNum = i + 1;
             const isCompleted = progress.completedDays.includes(dayNum);
@@ -149,23 +166,20 @@ export default function HomePage() {
 
             if (isCompleted) {
               return (
-                <div key={dayNum} className="bg-[#0D1B3E] text-white rounded-xl py-2.5 text-center">
-                  <p className="text-[9px] opacity-70 leading-none">✓</p>
-                  <p className="text-xs font-bold leading-none mt-0.5">{dayNum}</p>
+                <div key={dayNum} className="bg-[#F5B731] rounded-xl py-2 text-center">
+                  <p className="text-xs font-black text-[#1A2563]">{dayNum}</p>
                 </div>
               );
             } else if (isToday) {
               return (
-                <div key={dayNum} className="border-2 border-[#3B5BDB] bg-white rounded-xl py-2.5 text-center">
-                  <p className="text-[8px] text-[#3B5BDB] uppercase leading-none font-sans">today</p>
-                  <p className="text-xs font-bold text-[#0D1B3E] leading-none mt-0.5">{dayNum}</p>
+                <div key={dayNum} className="border-2 border-[#1A2563] bg-white rounded-xl py-2 text-center">
+                  <p className="text-xs font-black text-[#1A2563]">{dayNum}</p>
                 </div>
               );
             } else {
               return (
-                <div key={dayNum} className="bg-white opacity-40 rounded-xl py-2.5 text-center">
-                  <p className="text-xs text-[#8A90A2] leading-none font-sans">Day</p>
-                  <p className="text-xs font-bold text-[#8A90A2] leading-none mt-0.5">{dayNum}</p>
+                <div key={dayNum} className="bg-[#ECEEF8] rounded-xl py-2 text-center">
+                  <p className="text-xs text-[#8891B8]">{dayNum}</p>
                 </div>
               );
             }
