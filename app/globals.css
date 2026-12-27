@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 html, body {
-  background: #F0EBE3;
-  font-family: Georgia, 'Times New Roman', serif;
-  color: #1A1A1A;
+  background: #F5F0E6;
   overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-* { -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; }
+
+.font-display { font-family: Georgia, 'Times New Roman', serif; }

@@ -5,28 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { markDayComplete, loadProgress } from '@/lib/progress';
 import { getWorkoutForDay } from '@/lib/workouts';
-import ExerciseAnim from '@/components/animations';
 
-// ── Stat box ─────────────────────────────────────────────────────────────────
-function StatBox({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="flex-1 bg-[#E5DDD4] rounded-2xl px-3 py-4 flex flex-col items-center gap-1">
-      <p className="text-[9px] uppercase tracking-widest text-[#888] font-sans text-center">{label}</p>
-      <p className="text-lg font-black">{value}</p>
-    </div>
-  );
-}
-
-// Stagger helper — wraps a child with a delayed fade-up
-function FadeUp({
-  delay = 0,
-  children,
-  className,
-}: {
-  delay?: number;
-  children: React.ReactNode;
-  className?: string;
-}) {
+function FadeUp({ delay = 0, children, className }: { delay?: number; children: React.ReactNode; className?: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -39,7 +19,6 @@ function FadeUp({
   );
 }
 
-// ── Main content ─────────────────────────────────────────────────────────────
 function CompleteContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -48,8 +27,6 @@ function CompleteContent() {
 
   const workout = getWorkoutForDay(dayNum);
   const nextWorkout = getWorkoutForDay(dayNum + 1);
-
-  // Total reps from today's workout
   const totalReps = workout.exercises.reduce((sum, ex) => sum + ex.reps, 0);
 
   const [streakDays, setStreakDays] = useState(0);
@@ -59,80 +36,86 @@ function CompleteContent() {
     if (saved) return;
     markDayComplete(dayNum, totalReps);
     setSaved(true);
-
     const data = loadProgress();
     const sorted = [...data.completedDays].sort((a, b) => b - a);
     let streak = 0;
     let expected = sorted[0];
     for (const d of sorted) {
-      if (d === expected) {
-        streak++;
-        expected--;
-      } else {
-        break;
-      }
+      if (d === expected) { streak++; expected--; } else { break; }
     }
     setStreakDays(streak);
   }, [dayNum, totalReps, saved]);
 
   const handleShare = async () => {
-    const text = `I just completed Day ${day} of my 28-day calisthenics challenge! 💪`;
+    const text = `I just completed Day ${day} of my 28-day calisthenics challenge!`;
     if (navigator.share) {
-      try {
-        await navigator.share({ title: 'Calisthenics Daily', text });
-      } catch {
-        // user cancelled
-      }
+      try { await navigator.share({ title: 'Calisthenics Daily', text }); } catch { /* cancelled */ }
     } else {
       await navigator.clipboard.writeText(text).catch(() => {});
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F0EBE3] flex flex-col items-center px-6 pt-16 pb-10">
+    <div className="min-h-screen bg-[#0D1B3E] flex flex-col items-center px-6 pt-16 pb-10">
       <div className="w-full flex flex-col items-center gap-6">
-        {/* Trophy */}
+        {/* Checkmark */}
         <motion.div
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.1, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-          className="text-7xl select-none"
+          className="w-28 h-28 rounded-full bg-[#3B5BDB] flex items-center justify-center"
         >
-          🏆
+          <span className="text-6xl text-white select-none">✓</span>
         </motion.div>
 
         {/* Title */}
         <FadeUp delay={0.2} className="text-center">
-          <h1 className="text-4xl font-black uppercase tracking-tight leading-tight">
-            Workout<br />Complete!
+          <h1 className="text-5xl font-black text-white font-display uppercase leading-none">
+            WORKOUT
           </h1>
-          <p className="text-[#888] font-sans text-sm mt-2">Day {day} done</p>
+          <h1 className="text-5xl font-black text-[#3B5BDB] font-display uppercase leading-none">
+            COMPLETE!
+          </h1>
+          <p className="text-sm text-white/50 mt-2 font-sans">Day {day} · {workout.theme}</p>
         </FadeUp>
 
-        {/* Stats */}
-        <FadeUp delay={0.32} className="flex gap-3 w-full">
-          <StatBox label="Exercises" value={workout.exercises.length} />
-          <StatBox label="Total Reps" value={totalReps} />
-          <StatBox label="Streak" value={`${streakDays}d`} />
+        {/* Stats row */}
+        <FadeUp delay={0.32} className="flex gap-3 w-full mt-2">
+          <div className="flex-1 bg-[#1A2F5A] rounded-2xl p-5 flex flex-col items-center gap-1">
+            <p className="text-2xl font-black text-white font-display">{workout.exercises.length}</p>
+            <p className="text-[10px] uppercase tracking-widest text-[#8A90A2] font-sans">exercises</p>
+          </div>
+          <div className="flex-1 bg-[#1A2F5A] rounded-2xl p-5 flex flex-col items-center gap-1">
+            <p className="text-2xl font-black text-white font-display">{totalReps}</p>
+            <p className="text-[10px] uppercase tracking-widest text-[#8A90A2] font-sans">total reps</p>
+          </div>
+          <div className="flex-1 bg-[#1A2F5A] rounded-2xl p-5 flex flex-col items-center gap-1">
+            <p className="text-2xl font-black text-white font-display">{day}</p>
+            <p className="text-[10px] uppercase tracking-widest text-[#8A90A2] font-sans">completed</p>
+          </div>
         </FadeUp>
+
+        {/* Streak callout */}
+        {streakDays > 1 && (
+          <FadeUp delay={0.4} className="w-full">
+            <div className="bg-[#1A2F5A] rounded-2xl p-4 text-center">
+              <p className="text-xs text-[#8A90A2] uppercase tracking-widest font-sans mb-1">Current Streak</p>
+              <p className="text-3xl font-black text-[#3B5BDB] font-display">{streakDays} days</p>
+            </div>
+          </FadeUp>
+        )}
 
         {/* Next workout preview */}
         {dayNum < 28 && (
           <FadeUp delay={0.44} className="w-full">
-            <div className="bg-[#E5DDD4] rounded-3xl p-5">
-              <p className="text-[10px] uppercase tracking-widest text-[#888] font-sans mb-1">Up next</p>
-              <p className="font-bold mb-3">
-                Day {dayNum + 1} — {nextWorkout.theme}
+            <div className="bg-[#1A2F5A] rounded-2xl p-5">
+              <p className="text-xs uppercase tracking-widest text-[#8A90A2] font-sans mb-1">
+                UP NEXT — DAY {dayNum + 1}
               </p>
-              <div className="flex gap-3">
+              <p className="text-lg font-bold text-white font-display mb-3">{nextWorkout.theme}</p>
+              <div className="flex flex-col gap-1">
                 {nextWorkout.exercises.map((ex) => (
-                  <div
-                    key={ex.id}
-                    className="flex-1 flex flex-col items-center gap-1 bg-[#F0EBE3] rounded-2xl py-2 px-1"
-                  >
-                    <ExerciseAnim animKey={ex.animationKey} size={36} />
-                    <p className="text-[9px] text-center font-sans text-[#555] leading-tight">{ex.name}</p>
-                  </div>
+                  <p key={ex.id} className="text-sm text-white/70 font-sans">· {ex.name}</p>
                 ))}
               </div>
             </div>
@@ -141,10 +124,10 @@ function CompleteContent() {
 
         {dayNum >= 28 && (
           <FadeUp delay={0.44} className="w-full">
-            <div className="bg-[#E5DDD4] rounded-3xl p-5 text-center">
-              <p className="text-2xl font-black mb-1">🎉</p>
-              <p className="font-bold">28-Day Challenge Complete!</p>
-              <p className="text-sm text-[#888] font-sans mt-1">You finished the full program.</p>
+            <div className="bg-[#1A2F5A] rounded-2xl p-5 text-center">
+              <p className="text-2xl font-black text-white font-display mb-1">28-DAY CHALLENGE</p>
+              <p className="text-2xl font-black text-[#3B5BDB] font-display">COMPLETE!</p>
+              <p className="text-sm text-white/50 font-sans mt-2">You finished the full program.</p>
             </div>
           </FadeUp>
         )}
@@ -153,15 +136,15 @@ function CompleteContent() {
         <FadeUp delay={0.56} className="w-full flex flex-col gap-3 mt-2">
           <button
             onClick={() => router.push('/')}
-            className="w-full bg-[#1A1A1A] text-white rounded-2xl py-4 font-bold text-base tracking-wide"
+            className="w-full bg-[#3B5BDB] text-white rounded-2xl py-4 font-bold text-base tracking-wide"
           >
             Back to Home
           </button>
           <button
             onClick={handleShare}
-            className="w-full border-2 border-[#1A1A1A] text-[#1A1A1A] rounded-2xl py-4 font-bold text-base tracking-wide bg-transparent"
+            className="w-full border border-white/30 text-white rounded-2xl py-4 font-bold text-base tracking-wide bg-transparent"
           >
-            Share
+            Share Progress
           </button>
         </FadeUp>
       </div>
@@ -173,8 +156,8 @@ export default function CompletePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F0EBE3] flex items-center justify-center">
-          <p className="text-[#888] font-sans text-sm">Loading…</p>
+        <div className="min-h-screen bg-[#0D1B3E] flex items-center justify-center">
+          <p className="text-[#8A90A2] font-sans text-sm">Loading…</p>
         </div>
       }
     >
