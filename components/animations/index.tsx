@@ -23,6 +23,7 @@ import JumpingJackAnim from './JumpingJack';
 import CalfRaiseAnim from './CalfRaise';
 import PikePushUpAnim from './PikePushUp';
 import BurpeeAnim from './Burpee';
+import LottieAnim from './LottieAnim';
 
 export type AnimKey =
   | 'pushup' | 'squat' | 'jump_squat' | 'lunge' | 'plank' | 'side_plank'
@@ -30,6 +31,14 @@ export type AnimKey =
   | 'dragon_stance' | 'iron_bridge' | 'boat_pose' | 'crow_pose' | 'warrior_iii'
   | 'leg_raise' | 'bicycle' | 'pincha' | 'wheel_pose' | 'mountain_climber'
   | 'jumping_jack' | 'calf_raise' | 'pike_pushup' | 'burpee';
+
+// Drop a Lottie JSON into /public/lottie/ and add the filename here.
+// Any key with a lottie file will use the Lottie player; others fall back to SVG.
+const LOTTIE_FILES: Partial<Record<AnimKey, string>> = {
+  // Example — add entries as you download Lottie files:
+  // pushup: 'pushup.json',
+  // squat: 'squat.json',
+};
 
 const ANIM_MAP: Record<AnimKey, React.ComponentType<{ size?: number }>> = {
   pushup: PushUpAnim,
@@ -65,7 +74,14 @@ interface ExerciseAnimProps {
 }
 
 export default function ExerciseAnim({ animKey, size = 200 }: ExerciseAnimProps) {
-  const Anim = ANIM_MAP[animKey as AnimKey];
+  const key = animKey as AnimKey;
+  const lottieFile = LOTTIE_FILES[key];
+
+  if (lottieFile) {
+    return <LottieAnim src={lottieFile} size={size} />;
+  }
+
+  const Anim = ANIM_MAP[key];
   if (!Anim) return null;
   return <Anim size={size} />;
 }

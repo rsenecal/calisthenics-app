@@ -245,8 +245,9 @@ function ExerciseContent() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.35 }}
+            className="bg-[#F5F0E6] rounded-3xl p-6 shadow-lg"
           >
-            <ExerciseAnim animKey={exercise.animationKey} size={260} />
+            <ExerciseAnim animKey={exercise.animationKey} size={240} />
           </motion.div>
         </div>
 
