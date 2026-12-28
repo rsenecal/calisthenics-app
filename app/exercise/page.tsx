@@ -240,54 +240,57 @@ function ExerciseContent() {
         </div>
       </div>
 
-      {/* ── Animation card ──────────────────────────────────────── */}
-      <div className="px-6 mb-4">
+      {/* ── Image card ──────────────────────────────────────────── */}
+      <div className="px-6 mb-3">
         <motion.div
           key={exercise.id}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.35 }}
-          className="bg-white rounded-3xl overflow-hidden shadow-sm border border-[#DDE2F5]"
+          className="bg-[#E8EAF7] rounded-3xl overflow-hidden shadow-sm border border-[#DDE2F5]"
         >
-          {/* Lavender animation area */}
-          <div className="bg-[#E8EAF7] flex items-center justify-center py-8">
-            <ExerciseAnim animKey={exercise.animationKey} size={220} />
-          </div>
-
-          {/* Exercise name + badge */}
-          <div className="px-5 py-4 flex items-center justify-between">
-            <div>
-              <p className="font-black text-[#1A2563] text-lg leading-tight">{exercise.name}</p>
-              <p className="text-xs text-[#8891B8] mt-0.5">⏱ ~15 min · Day {day}</p>
-            </div>
-            <span className="bg-[#F5B731] text-[#1A2563] text-sm font-black px-4 py-1.5 rounded-full">
-              {exercise.reps} {exercise.unit}
-            </span>
-          </div>
-
-          {/* Yellow progress bar */}
-          <div className="px-5 pb-4">
-            <div className="flex items-center justify-between mb-1">
-              <p className="text-[10px] uppercase tracking-widest text-[#8891B8] font-bold">Progress</p>
-            </div>
-            <div className="w-full h-2 bg-[#ECEEF8] rounded-full overflow-hidden">
-              <div className="h-full bg-[#F5B731] rounded-full" style={{ width: `${(idx / total) * 100}%` }} />
-            </div>
+          <div className="flex items-center justify-center">
+            <ExerciseAnim animKey={exercise.animationKey} size={280} />
           </div>
         </motion.div>
       </div>
 
-      {/* ── Bottom card ─────────────────────────────────────────── */}
+      {/* ── Title card ──────────────────────────────────────────── */}
+      <div className="px-6 mb-3">
+        <motion.div
+          key={`title-${exercise.id}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08, duration: 0.3 }}
+          className="bg-white rounded-3xl px-5 py-4 shadow-sm border border-[#DDE2F5]"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <p className="font-black text-[#1A2563] text-xl leading-tight">{exercise.name}</p>
+            <span className="bg-[#F5B731] text-[#1A2563] text-sm font-black px-4 py-1.5 rounded-full flex-shrink-0 ml-3">
+              {exercise.reps} {exercise.unit}
+            </span>
+          </div>
+          <p className="text-sm text-[#8891B8] leading-relaxed mb-3">{exercise.description}</p>
+          {/* Progress bar */}
+          <div className="flex items-center gap-2">
+            <p className="text-[10px] uppercase tracking-widest text-[#8891B8] font-bold flex-shrink-0">Progress</p>
+            <div className="flex-1 h-2 bg-[#ECEEF8] rounded-full overflow-hidden">
+              <div className="h-full bg-[#F5B731] rounded-full transition-all" style={{ width: `${(idx / total) * 100}%` }} />
+            </div>
+            <p className="text-[10px] text-[#8891B8] font-bold flex-shrink-0">{idx}/{total}</p>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* ── Controls card ───────────────────────────────────────── */}
       <div className="flex-1 px-6 pb-10">
         <motion.div
           key={`detail-${exercise.id}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.3 }}
+          transition={{ delay: 0.15, duration: 0.3 }}
           className="bg-white rounded-3xl p-5 border border-[#DDE2F5] shadow-sm"
         >
-          <p className="text-sm text-[#8891B8] leading-relaxed mb-4">{exercise.description}</p>
-
           <div className="bg-[#ECEEF8] rounded-2xl p-4 mb-5">
             <p className="text-xs font-bold text-[#F5B731] uppercase tracking-wide mb-1">Tip</p>
             <p className="text-sm text-[#1A2563]">{exercise.tip}</p>
